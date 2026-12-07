@@ -1,4 +1,0 @@
-interface:
-  display_name: "职业教育教师工作台"
-  short_description: "按备课教案、PPT动画、试卷排版、班主任事务与教研写作快速路由对应教学技能"
-  default_prompt: "使用 $vocational-teacher，先读 AGENTS.md 和场景目录，帮我完成这项教学或班级工作。"

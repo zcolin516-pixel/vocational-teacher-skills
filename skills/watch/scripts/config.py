@@ -10,7 +10,7 @@ CONFIG_DIR = Path.home() / ".config" / "watch"
 CONFIG_FILE = CONFIG_DIR / ".env"
 
 DEFAULT_DETAIL = "balanced"
-DEFAULT_ASR = "local"
+DEFAULT_ASR = "off"
 DEFAULT_ASR_LANGUAGE = "Chinese"
 DEFAULT_SUBTITLE_LANGUAGES = "zh.*,en.*"
 

@@ -55,7 +55,7 @@ def main() -> int:
         "--asr",
         choices=["local", "api", "off"],
         default=None,
-        help="Fallback when native captions are missing. Default: local Qwen3-ASR.",
+        help="Fallback when native captions are missing. Default: off.",
     )
     ap.add_argument(
         "--language",

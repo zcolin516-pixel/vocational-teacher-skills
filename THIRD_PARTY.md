@@ -4,19 +4,19 @@
 
 | 技能 | 公开来源 / 分发说明 |
 | --- | --- |
-| `vocational-teacher`、`vocational-course-design`、`exam-and-handout`、`homeroom-management` | 本项目面向职业教育与通用教学编写 |
-| `vocational-lesson-plan`、`teaching-process-animation`、`make-hand-cards` | 自研实用教学技能，已做通用化、模板空白化与隐私脱敏处理 |
+| `exam-and-handout` | 本项目面向职业教育与通用教学编写 |
+| `vocational-lesson-plan`、`teaching-process-animation` | 自研实用教学技能，已做通用化、模板空白化与隐私脱敏处理 |
 | `ai-environment-setup` | https://github.com/kenlinjie/ai-environment-setup ，保留 MIT LICENSE |
 | `ppt-master` | https://github.com/hugohe3/ppt-master ，完整收录 6.7.3 版本，保留 MIT LICENSE、作者署名、赞助归属文件（`SPONSORS.md`、`SPONSORS_CN.md`）与完整性门禁 |
 | `pptx-motion-lite` | 原技能目录自带 MIT LICENSE（Copyright (c) 2026 Bruce）与原 README 完整保留 |
 | `teaching-process-animation`（内置 Three.js） | 三维运行库 `assets/vendor/three.min.js` 随附 MIT LICENSE（`three-LICENSE.txt`） |
-| `watch` | https://github.com/bradautomates/claude-video ，合入 0.3.2 帧提取修复，保留 MIT LICENSE 与本地中文转写入口 |
+| `watch` | https://github.com/bradautomates/claude-video ，合入 0.3.2 帧提取修复，保留 MIT LICENSE  |
 | `agent-reach` | https://github.com/Panniantong/Agent-Reach ，保留 MIT LICENSE（1.6.0） |
 | `obsidian-markdown`、`defuddle` | https://github.com/kepano/obsidian-skills ，分别保留各自上游 MIT LICENSE |
 | `document-processing` | 原技能目录自带 MIT LICENSE（Copyright (c) 2026 Skill Foundry） |
-| `write`、`local-sota-transcription`、`egolite-travel-reimbursement`、`flowchart`、`convert-pdf-to-md`、`anti-defensive-writing` | 经核对通用源并做脱敏与路径通用化处理，具体适配说明与文件哈希见 `catalog.json` |
+| `write`、`flowchart`、`convert-pdf-to-md`、`anti-defensive-writing` | 经核对通用源并做脱敏与路径通用化处理，具体适配说明与文件哈希见 `catalog.json` |
 
 关于钉钉协同与浏览器运行时的约定：
 
 - 钉钉消息、文档与 AI 表格相关只保留 [钉钉 CLI 官方站](https://open.dingtalk.com/dingtalk-cli) 链接，不随仓库分发产品技能副本，按官网完成 `dws` 安装与授权。
-- 网页操作与差旅报销流程依赖的浏览器运行时请从 [ego Lite 官网](https://www.egolite.ai/download) 获取，操作前现场读取 `ego-browser` 技能，不随仓库打包账号状态或程序本体。
+- 网页资料检索流程依赖的浏览器运行时请从 [ego Lite 官网](https://www.egolite.ai/download) 获取，操作前现场读取 `ego-browser` 技能，不随仓库打包账号状态或程序本体。

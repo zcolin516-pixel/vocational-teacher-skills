@@ -37,7 +37,7 @@ CONFIG_DIR = Path.home() / ".config" / "watch"
 CONFIG_FILE = CONFIG_DIR / ".env"
 ENV_TEMPLATE = """# Local-first /watch configuration
 WATCH_DETAIL=balanced
-WATCH_ASR=local
+WATCH_ASR=off
 WATCH_ASR_LANGUAGE=Chinese
 WATCH_SUBTITLE_LANGUAGES=zh.*,en.*
 
@@ -138,7 +138,7 @@ def _ensure_config_defaults() -> None:
     }
     defaults = {
         "WATCH_DETAIL": "balanced",
-        "WATCH_ASR": "local",
+        "WATCH_ASR": "off",
         "WATCH_ASR_LANGUAGE": "Chinese",
         "WATCH_SUBTITLE_LANGUAGES": "zh.*,en.*",
         "GROQ_API_KEY": "",
@@ -364,7 +364,7 @@ def cmd_install() -> int:
     else:
         print(
             "[setup] WATCH_ASR=api requires GROQ_API_KEY or OPENAI_API_KEY; "
-            "switch back to WATCH_ASR=local to stay offline.",
+            "switch back to WATCH_ASR=off to stay offline.",
             file=sys.stderr,
         )
     return 3

@@ -189,7 +189,7 @@ def package(args, data):
     included = {item['id'] for item in entries}
     skill_link = re.compile(r"\]\((?:skills/|\.\./\.\./)([^/]+)/SKILL\.md\)")
     replacements = {}
-    for relative in ('README.md', 'skills/vocational-teacher/references/skill-map.md'):
+    for relative in ('README.md',):
         path = ROOT / relative
         lines = path.read_text(encoding='utf-8').splitlines(keepends=True)
         filtered = [

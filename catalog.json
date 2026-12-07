@@ -4,33 +4,6 @@
   "python_minimum": "3.9",
   "skills": [
     {
-      "id": "vocational-teacher",
-      "title": "职业教育教师工作入口",
-      "category": "00 项目入口",
-      "scope": "team",
-      "path": "skills/vocational-teacher",
-      "core": true,
-      "requirements": "已有可读技能的 agent；按当次实际教学资料、工具与权限执行",
-      "source": {
-        "kind": "created-in-project",
-        "reference": "2026-12-07 职业教育教师技能包总入口",
-        "last_checked": "2026-12-07",
-        "check_result": "maintained-in-project"
-      },
-      "adaptations": [],
-      "required_files": [
-        "references/skill-map.md",
-        "agents/openai.yaml"
-      ],
-      "license_files": [],
-      "external_tools": [
-        "dingtalk-cli",
-        "ego-browser"
-      ],
-      "file_count": 3,
-      "sha256": "506827af32eb19b76b31f6b82fe308dc5dc7fb63e0fec3d51364088f14a390aa"
-    },
-    {
       "id": "ai-environment-setup",
       "title": "AI环境配置",
       "category": "01 AI与工作台",
@@ -113,31 +86,6 @@
       "license_files": [],
       "file_count": 5,
       "sha256": "ae9e7c021bc32e05ea19098fe5fc562302695fae5ed1376a673ec73b350f84f9"
-    },
-    {
-      "id": "vocational-course-design",
-      "title": "授课计划、工单与说课稿",
-      "category": "02 教案与课程设计",
-      "scope": "team",
-      "path": "skills/vocational-course-design",
-      "core": true,
-      "requirements": "Python 3.9+（可选 `python-docx` 检查 .docx 工单）",
-      "source": {
-        "kind": "created-in-project",
-        "reference": "2026-12-07 职业教育课程设计与工作页技能",
-        "last_checked": "2026-12-07",
-        "check_result": "maintained-in-project"
-      },
-      "adaptations": [],
-      "required_files": [
-        "references/syllabus-template.md",
-        "references/worksheet-template.md",
-        "references/teaching-contest-guide.md",
-        "scripts/check_teaching_plan.py"
-      ],
-      "license_files": [],
-      "file_count": 5,
-      "sha256": "3e267a66d726f6e6f6942c4bddbcee8185e62c30731c63b3c532bdc736ebd260"
     },
     {
       "id": "ppt-master",
@@ -280,54 +228,6 @@
       "sha256": "641a30f12b14fafa5e87ef6f6279320bcf74b41becf3461633c329accc4a111d"
     },
     {
-      "id": "homeroom-management",
-      "title": "班主任班会、评语与日常核对",
-      "category": "05 班主任与教研写作",
-      "scope": "team",
-      "path": "skills/homeroom-management",
-      "core": true,
-      "requirements": "无外部软件依赖；真实班级名单保存在项目外",
-      "source": {
-        "kind": "created-in-project",
-        "reference": "2026-12-07 班主任日常工作技能",
-        "last_checked": "2026-12-07",
-        "check_result": "maintained-in-project"
-      },
-      "adaptations": [],
-      "required_files": [
-        "references/class-meeting-template.md",
-        "references/comment-writing-guide.md",
-        "references/daily-checklists.md"
-      ],
-      "license_files": [],
-      "file_count": 4,
-      "sha256": "c8d4a28fc530ff7c10460a5877a72fb343ef2609236e132a879becfb25e32c02"
-    },
-    {
-      "id": "make-hand-cards",
-      "title": "讲稿与说课 A6 手卡",
-      "category": "05 班主任与教研写作",
-      "scope": "team",
-      "path": "skills/make-hand-cards",
-      "core": false,
-      "requirements": "Python + `playwright`（Chromium）",
-      "source": {
-        "kind": "created-in-project",
-        "reference": "主持人与说课手卡排版技能",
-        "last_checked": "2026-12-07",
-        "check_result": "reviewed-adapted"
-      },
-      "adaptations": [
-        "修复相对路径 HTML URI 拼接以兼容 Windows / macOS；去除内部日期说明"
-      ],
-      "required_files": [
-        "scripts/make_hand_cards.py"
-      ],
-      "license_files": [],
-      "file_count": 2,
-      "sha256": "31acf4532a61a7ff904f705081d889852e499ecc96d5df0fc37c9a1224652202"
-    },
-    {
       "id": "write",
       "title": "通知、文案润色与去AI腔",
       "category": "05 班主任与教研写作",
@@ -425,7 +325,7 @@
       "scope": "team",
       "path": "skills/watch",
       "core": false,
-      "requirements": "Python、ffmpeg、ffprobe；无字幕时需要本地转写运行时",
+      "requirements": "FFmpeg、ffprobe；按需使用 yt-dlp；优先复用已有字幕。",
       "source": {
         "kind": "bundled-skill",
         "reference": "watch",
@@ -440,38 +340,14 @@
         "合入上游 0.3.2 帧提取与跨平台运行时修复，保留本地中文Qwen转写、逐词对齐与字幕优先流程"
       ],
       "file_count": 14,
-      "sha256": "91e4fd57a083ae402fae20c95fcdab58c3a1d7c381f8ab1e1e100322a3a9e36e",
+      "sha256": "f8e6703c617645d48db7bdbce9ff37c7f32709d4b0104689b8c52eb122059542",
       "license_files": [
         "LICENSE"
-      ],
-      "depends_on": [
-        "local-sota-transcription"
       ],
       "required_files": [
         "scripts/runtime.py",
         "scripts/local_asr.py"
       ]
-    },
-    {
-      "id": "local-sota-transcription",
-      "title": "本地中文课堂/教研录音转写",
-      "category": "06 文档处理与课堂复盘",
-      "scope": "team",
-      "path": "skills/local-sota-transcription",
-      "core": false,
-      "requirements": "仅 Apple Silicon Mac；uv、本地模型与语言资源按需配置",
-      "source": {
-        "kind": "bundled-skill",
-        "reference": "local-sota-transcription",
-        "last_checked": "2026-10-28",
-        "check_result": "local-source-reviewed-no-new-content"
-      },
-      "adaptations": [
-        "将开发者绝对主目录改为当前用户 HOME；uv 从 PATH 定位；适配文案去掉团队私有标识"
-      ],
-      "file_count": 10,
-      "sha256": "b446def8e5257df826796122f132343b9b4dded8a9c9425c88992335a374c6da",
-      "license_files": []
     },
     {
       "id": "defuddle",
@@ -524,35 +400,6 @@
       "license_files": [
         "LICENSE"
       ]
-    },
-    {
-      "id": "egolite-travel-reimbursement",
-      "title": "培训竞赛差旅报销助手",
-      "category": "07 资料检索与报销办公",
-      "scope": "team",
-      "path": "skills/egolite-travel-reimbursement",
-      "core": false,
-      "requirements": "ego Lite 与 ego-browser；本人或获授权的报销账号；本次发票、行程和当地要求",
-      "source": {
-        "kind": "bundled-skill",
-        "reference": "egolite-travel-reimbursement",
-        "last_checked": "2026-11-10",
-        "check_result": "local-source-reviewed-adapted"
-      },
-      "adaptations": [
-        "当前财务要求和实际页面优先，旧单只作参考，不跨地区套填法",
-        "引导老师本人登录；不确定的信息用大白话集中确认；首次上传发票前说明查验与可能锁定并取得同意",
-        "分别核对票据、补助或扣减与支付金额；保存后读回；关键项未核清不提交"
-      ],
-      "required_files": [
-        "agents/openai.yaml"
-      ],
-      "license_files": [],
-      "external_tools": [
-        "ego-browser"
-      ],
-      "file_count": 2,
-      "sha256": "ae956a801d44e322f19db9c0a266f9ec3d30e350ca4d99a045994f0c34278653"
     }
   ],
   "external_tools": [

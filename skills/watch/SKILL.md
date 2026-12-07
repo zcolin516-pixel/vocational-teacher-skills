@@ -1,6 +1,6 @@
 ---
 name: watch
-description: 本地优先观看和分析 URL 或本地视频：优先取原生中英文字幕，用 ffmpeg 提取去重关键画面，无字幕时调用本机 Qwen3-ASR 并验证完整性，再基于画面与时间戳逐字稿回答。用于用户要求看视频、概括视频、分析口播/画面/钩子/结构、定位某个时间点、诊断录屏，或输入 /watch、视频链接、mp4/mov/mkv/webm 路径时。
+description: 本地优先观看和分析 URL 或本地视频：优先取原生中英文字幕，用 ffmpeg 提取去重关键画面，无字幕时默认按画面复盘，基于帧和可用的字幕定位时间点。用于用户要求看视频、概括视频、分析口播/画面/钩子/结构、定位某个时间点、诊断录屏，或输入 /watch、视频链接、mp4/mov/mkv/webm 路径时。
 ---
 
 # Watch：本地优先视频理解
@@ -55,7 +55,7 @@ python3 "$SKILL_DIR/scripts/watch.py" "<URL 或绝对路径>" \
 - `--cookies-file FILE`：改用用户提供的 Netscape 格式 cookie 文件。
 - `--no-cookies`：本次完全禁用 cookie 访问。
 
-默认顺序固定为：原生中文字幕 → 原生英文字幕 → 本地 Qwen3-ASR。原生字幕存在时不重复跑 ASR。
+优先读取原生中文字幕或英文字幕。没有字幕时默认按画面复盘。
 
 ## 读取与判断
 
@@ -65,25 +65,9 @@ python3 "$SKILL_DIR/scripts/watch.py" "<URL 或绝对路径>" \
 4. 用户只问一个具体问题时直接回答，不强行生成全片报告。
 5. `transcript` 模式也要总结，不要把整份逐字稿倾倒进聊天；用户明确索要原文时再交付。
 
-## 本地 ASR 门禁
+## 可选转写
 
-本地链调用现有 `local-sota-transcription`：默认先用
-`Qwen3-ASR-0.6B-8bit` 完成可恢复转写，释放 ASR 后再显式运行 `--align`。
-`watch` 依赖精确时间点定位画面，因此这里必须完成串行逐词对齐；只有 0.6B
-对关键内容抽检失败时，才通过 `WATCH_LOCAL_ASR_MODEL` 显式回退保留的 1.7B。
-
-只有下列条件同时满足，才把逐字稿用于语义结论：
-
-- `local-asr/manifest.json` 的 `status=complete`；
-- `local-asr/verification.json` 的 `status=passed`；
-- `local-asr/transcript.json` 的 `status=complete`。
-- `verification.json` 与 `transcript.json` 的 `timing_mode=word`，且
-  `chunks_aligned=chunks_expected`、逐词数组非空。
-
-失败或中断时保留 `local-asr/`，以同一命令和输出目录恢复；不得把
-`partial`、`coarse` 或 `mixed` 当作可定位画面的完整逐词稿。人名、品牌、
-数字、日期、否定词与关键决策仍有疑点时，加载 `local-sota-transcription`，
-截取短片段用本地 whisper.cpp 独立复核。
+如已单独配置可用的本地转写运行时，可显式指定 `--asr local`。未配置时使用已有字幕和画面，注明音频内容未经转写。
 
 ## 能力路由
 
@@ -92,7 +76,7 @@ python3 "$SKILL_DIR/scripts/watch.py" "<URL 或绝对路径>" \
 ## 安全与收尾
 
 - URL 由本机 `yt-dlp` 访问；默认只让 `yt-dlp` 读取浏览器 cookie 并直接用于目标站点请求。脚本不打印 cookie 值、不复制 cookie 数据库，也不读取 localStorage 或密码；cookie 不可用时自动降级为公开访问。
-- 默认本地 ASR，不上传视频或音频。云端 API 路径必须有本次明确授权。
+- 默认使用已有字幕和画面，不上传视频或音频。云端 API 路径必须有本次明确授权。
 - 只写 `--out-dir` 或自动生成的精确工作目录，不修改源视频。
 - 为后续追问保留工作目录。仅在用户确认不再使用时清理精确生成目录；不要广泛删除或触碰源素材。
 - 下载失败时报告平台、登录或地区限制，不做无界重试。

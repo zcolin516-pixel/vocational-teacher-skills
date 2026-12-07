@@ -10,10 +10,7 @@
 
 ## 转写与字幕
 
-- 中文、多语、内部、敏感或长音视频：使用 `local-sota-transcription` 的
-  Qwen3-ASR-0.6B 先转写，再释放 ASR 并串行运行 ForcedAligner；只有 0.6B
-  关键片段抽检失败时才回退 1.7B。
-- 人名、数字、日期、否定词等疑难短片段：用同一 Skill 的本地 whisper.cpp 复核。
+- 默认使用已有字幕与时间点截图。需要转写时按现场实际安装的本地工具处理。
 - 英文字幕生产、逐字时间轴要直接进入 MG/剪辑：加载 `media-use`；其 Parakeet-MLX 路线必须先通过现场预检，未安装时由该 Skill 回退 whisper.cpp。
 - ChatCut 项目内已有素材：加载 `chatcut:transcription`，等待项目转写完成并修复源词，不把外部逐字稿假装成 ChatCut 内部已就绪状态。
 
