@@ -51,7 +51,7 @@
         "钉钉能力仅引用国内可访问的CLI官方站，使用官方当前技能，不随附产品技能副本"
       ],
       "file_count": 14,
-      "sha256": "c73fdb699678b76e0d1f839cb1034d0c978e271394d5a6bbf74600b15b1c07d6",
+      "sha256": "9a9acad6b6618d7e21fb10d46bd311c5762a96759e91a8f80822160a81f8ba18",
       "license_files": [
         "LICENSE"
       ],
@@ -80,7 +80,7 @@
       },
       "adaptations": [],
       "file_count": 5,
-      "sha256": "020e73f50576c283e08efa2768c301bba6b2ad88fd9c79745ff52b501764cf45",
+      "sha256": "10cb0e8330cdc4860287760fec3f866e5934773e3a1e62df8cb08ea83efe4b50",
       "license_files": [
         "LICENSE"
       ]
@@ -163,7 +163,7 @@
         "规范三份上游测试文件的末尾空行，未改动测试逻辑"
       ],
       "file_count": 13047,
-      "sha256": "13f6606647f220a11e58219e7c6fb8009bfe197d2a6e9dc74259f441deece329",
+      "sha256": "a8d698328f6855aa13f66a28d773ae069dda6ae474cbc19194f592b620ad87ed",
       "license_files": [
         "LICENSE"
       ],
@@ -440,7 +440,7 @@
         "合入上游 0.3.2 帧提取与跨平台运行时修复，保留本地中文Qwen转写、逐词对齐与字幕优先流程"
       ],
       "file_count": 14,
-      "sha256": "686ba78a6bc492891270ef896344cad5582fae17bfefd69a996be7f4d345d471",
+      "sha256": "91e4fd57a083ae402fae20c95fcdab58c3a1d7c381f8ab1e1e100322a3a9e36e",
       "license_files": [
         "LICENSE"
       ],
@@ -470,7 +470,7 @@
         "将开发者绝对主目录改为当前用户 HOME；uv 从 PATH 定位；适配文案去掉团队私有标识"
       ],
       "file_count": 10,
-      "sha256": "b739abd35d1fd628aa859a085a13a78dab5877564cdd3b03f08876b49b13a689",
+      "sha256": "b446def8e5257df826796122f132343b9b4dded8a9c9425c88992335a374c6da",
       "license_files": []
     },
     {
@@ -492,7 +492,7 @@
       },
       "adaptations": [],
       "file_count": 2,
-      "sha256": "115db4d96b89ddf893dc22087b495de613cfec5b017a61d6a50be1faa718fc0f",
+      "sha256": "5dceb811a708d55f78083be97c02b27288db7c98bcb8b9fc9c95fa23b60d154a",
       "license_files": [
         "LICENSE"
       ]
@@ -520,7 +520,7 @@
         "专用后端旧参考按需使用，不自动迁移登录或升级软件"
       ],
       "file_count": 12,
-      "sha256": "0bc382b237d5f6800fd028d3cbd2dced42500db547380995f32b35c5b5c2a309",
+      "sha256": "fc652c4d7cca0477d1196e3cb6c63a5703905c8c43b0ef30087b9ffe59449b61",
       "license_files": [
         "LICENSE"
       ]
