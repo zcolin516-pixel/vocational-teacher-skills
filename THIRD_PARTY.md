@@ -15,6 +15,10 @@
 | `obsidian-markdown`、`defuddle` | https://github.com/kepano/obsidian-skills ，分别保留各自上游 MIT LICENSE |
 | `document-processing` | 原技能目录自带 MIT LICENSE（Copyright (c) 2026 Skill Foundry） |
 | `write`、`flowchart`、`convert-pdf-to-md`、`anti-defensive-writing` | 经核对通用源并做脱敏与路径通用化处理，具体适配说明与文件哈希见 `catalog.json` |
+| `glmocr` | [zai-org/GLM-OCR](https://github.com/zai-org/GLM-OCR) 官方 SDK 技能，附 Apache-2.0 许可证 |
+| `mindmap` | [galiacheng/mindmap-skills](https://github.com/galiacheng/mindmap-skills)，保留 MIT 许可证 |
+| `flashcard-generator` | [JayRHa/agent-skills](https://github.com/JayRHa/agent-skills)，保留 MIT 许可证 |
+| `practical-assessment-rubric` | 本项目独立编写的实训评分技能 |
 
 关于钉钉协同与浏览器运行时的约定：
 

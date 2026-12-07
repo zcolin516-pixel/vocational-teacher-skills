@@ -33,6 +33,31 @@
       "sha256": "ae9e7c021bc32e05ea19098fe5fc562302695fae5ed1376a673ec73b350f84f9"
     },
     {
+      "id": "glmocr",
+      "title": "扫描资料 OCR 与图块定位",
+      "category": "备课与资料整理",
+      "scope": "team",
+      "path": "skills/glmocr",
+      "core": false,
+      "requirements": "智谱云 API；需预先配置凭据，并确认材料可上传。",
+      "source": {
+        "kind": "bundled-skill",
+        "reference": "glmocr",
+        "check_result": "reviewed-adapted",
+        "repository": "https://github.com/zai-org/GLM-OCR",
+        "upstream_path": "skills/sdk"
+      },
+      "adaptations": [],
+      "required_files": [
+        "SKILL.md"
+      ],
+      "license_files": [
+        "LICENSE"
+      ],
+      "file_count": 2,
+      "sha256": "dde1b5a378ac814774e24b8ae5aeba9277082d4766ee66e6bce5ac9add561640"
+    },
+    {
       "id": "convert-pdf-to-md",
       "title": "教材与资料 PDF 转 Markdown",
       "category": "备课与资料整理",
@@ -272,6 +297,77 @@
       "license_files": [],
       "file_count": 4,
       "sha256": "641a30f12b14fafa5e87ef6f6279320bcf74b41becf3461633c329accc4a111d"
+    },
+    {
+      "id": "mindmap",
+      "title": "教材知识点转思维导图",
+      "category": "课件、课堂演示与考核",
+      "scope": "team",
+      "path": "skills/mindmap",
+      "core": false,
+      "requirements": "Markdown 可直接生成；可选 HTML 渲染依赖 Bash 和 Node.js。",
+      "source": {
+        "kind": "bundled-skill",
+        "reference": "mindmap",
+        "check_result": "reviewed-adapted",
+        "repository": "https://github.com/galiacheng/mindmap-skills",
+        "upstream_path": "skills/mindmap"
+      },
+      "adaptations": [],
+      "required_files": [
+        "scripts/render.sh",
+        "references/judge-panel.md"
+      ],
+      "license_files": [
+        "LICENSE"
+      ],
+      "file_count": 7,
+      "sha256": "d72787dc2a88916828050138c19d3fd6f5900bc81b5d56df486582607383ef08"
+    },
+    {
+      "id": "practical-assessment-rubric",
+      "title": "实训评分与学生自评表",
+      "category": "课件、课堂演示与考核",
+      "scope": "team",
+      "path": "skills/practical-assessment-rubric",
+      "core": false,
+      "requirements": "按教师提供的公开或自备实训要求工作。",
+      "source": {
+        "kind": "created-in-project",
+        "reference": "practical-assessment-rubric",
+        "check_result": "maintained-in-project"
+      },
+      "adaptations": [],
+      "required_files": [],
+      "license_files": [],
+      "file_count": 1,
+      "sha256": "901120adf6272a7fea9a4ade343670b7207fee90a0fe94a27dd455b30c1d3b3d"
+    },
+    {
+      "id": "flashcard-generator",
+      "title": "知识点转复习卡",
+      "category": "课件、课堂演示与考核",
+      "scope": "team",
+      "path": "skills/flashcard-generator",
+      "core": false,
+      "requirements": "文本可直接生成；可选 Python CSV 导出。",
+      "source": {
+        "kind": "bundled-skill",
+        "reference": "flashcard-generator",
+        "check_result": "reviewed-adapted",
+        "repository": "https://github.com/JayRHa/agent-skills",
+        "upstream_path": "flashcard-generator"
+      },
+      "adaptations": [],
+      "required_files": [
+        "scripts/to_anki_csv.py",
+        "references/card-principles.md"
+      ],
+      "license_files": [
+        "LICENSE"
+      ],
+      "file_count": 5,
+      "sha256": "482b13761424079662ddb295551182c85b049a14d9ccbb3801db16f2a79b8a08"
     },
     {
       "id": "watch",

@@ -1,12 +1,12 @@
 # 职业教育教师技能包
 
-面向职业院校老师的 **15 个技能**，覆盖备课、课件、试卷与教研写作。
+面向职业院校老师的 **19 个技能**，覆盖备课、课件、试卷与教研写作。
 
 ## 固定下载入口
 
 - [Gitee 下载 · 主分支](https://gitee.com/njgzx_colin/vocational-teacher-skills/repository/archive/main.zip)
 - [GitHub 下载 · 核心版（6 个技能）](https://github.com/zcolin516-pixel/vocational-teacher-skills/releases/latest/download/vocational-teacher-skills-core.zip)
-- [GitHub 下载 · 完整版（15 个技能）](https://github.com/zcolin516-pixel/vocational-teacher-skills/releases/latest/download/vocational-teacher-skills-team.zip)
+- [GitHub 下载 · 完整版（19 个技能）](https://github.com/zcolin516-pixel/vocational-teacher-skills/releases/latest/download/vocational-teacher-skills-team.zip)
 
 ## 怎么使用
 
@@ -21,6 +21,7 @@
 | 要做的事 | 技能 |
 | --- | --- |
 | 高职 Word 教案 | [vocational-lesson-plan](skills/vocational-lesson-plan/SKILL.md) |
+| 扫描资料 OCR 与图块定位 | [glmocr](skills/glmocr/SKILL.md) |
 | 教材 PDF 转 Markdown | [convert-pdf-to-md](skills/convert-pdf-to-md/SKILL.md) |
 | 网页资料转 Markdown | [defuddle](skills/defuddle/SKILL.md) |
 | 联网检索教学资料 | [agent-reach](skills/agent-reach/SKILL.md) |
@@ -35,6 +36,9 @@
 | 制作设备与操作过程动画 | [teaching-process-animation](skills/teaching-process-animation/SKILL.md) |
 | 画流程图与原理动态图 | [flowchart](skills/flowchart/SKILL.md) |
 | 出学生卷与教师答案卷 | [exam-and-handout](skills/exam-and-handout/SKILL.md) |
+| 把教材知识点做成思维导图 | [mindmap](skills/mindmap/SKILL.md) |
+| 做实训评分表与学生自评表 | [practical-assessment-rubric](skills/practical-assessment-rubric/SKILL.md) |
+| 把课后知识点做成复习卡 | [flashcard-generator](skills/flashcard-generator/SKILL.md) |
 | 按时间点复盘公开课录像 | [watch](skills/watch/SKILL.md) |
 
 ### 写作与日常办公
