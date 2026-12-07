@@ -4,64 +4,9 @@
   "python_minimum": "3.9",
   "skills": [
     {
-      "id": "ai-environment-setup",
-      "title": "AI环境配置",
-      "category": "01 AI与工作台",
-      "scope": "team",
-      "path": "skills/ai-environment-setup",
-      "core": true,
-      "requirements": "Mac／Windows；安装时实时核验官方版本",
-      "source": {
-        "kind": "bundled-skill",
-        "reference": "ai-environment-setup",
-        "repository": "https://github.com/kenlinjie/ai-environment-setup",
-        "last_checked": "2026-10-28",
-        "upstream_revision": "83a36c6bb9df287664275c348c177af638d521a9",
-        "upstream_path": ".",
-        "check_result": "reviewed-adapted"
-      },
-      "adaptations": [
-        "钉钉能力仅引用国内可访问的CLI官方站，使用官方当前技能，不随附产品技能副本"
-      ],
-      "file_count": 14,
-      "sha256": "9a9acad6b6618d7e21fb10d46bd311c5762a96759e91a8f80822160a81f8ba18",
-      "license_files": [
-        "LICENSE"
-      ],
-      "external_tools": [
-        "dingtalk-cli",
-        "ego-browser"
-      ],
-      "required_files": []
-    },
-    {
-      "id": "obsidian-markdown",
-      "title": "Obsidian笔记格式",
-      "category": "01 AI与工作台",
-      "scope": "team",
-      "path": "skills/obsidian-markdown",
-      "core": false,
-      "requirements": "用户指定知识库；无外部账号依赖",
-      "source": {
-        "kind": "bundled-skill",
-        "reference": "obsidian-markdown",
-        "last_checked": "2026-10-28",
-        "repository": "https://github.com/kepano/obsidian-skills",
-        "upstream_revision": "3ccff5338ea700537839b21900aa5358a0402c98",
-        "upstream_path": "skills/obsidian-markdown",
-        "check_result": "updated"
-      },
-      "adaptations": [],
-      "file_count": 5,
-      "sha256": "10cb0e8330cdc4860287760fec3f866e5934773e3a1e62df8cb08ea83efe4b50",
-      "license_files": [
-        "LICENSE"
-      ]
-    },
-    {
       "id": "vocational-lesson-plan",
       "title": "高职标准 Word 课堂教案",
-      "category": "02 教案与课程设计",
+      "category": "备课与资料整理",
       "scope": "team",
       "path": "skills/vocational-lesson-plan",
       "core": true,
@@ -88,9 +33,110 @@
       "sha256": "ae9e7c021bc32e05ea19098fe5fc562302695fae5ed1376a673ec73b350f84f9"
     },
     {
+      "id": "convert-pdf-to-md",
+      "title": "教材与资料 PDF 转 Markdown",
+      "category": "备课与资料整理",
+      "scope": "team",
+      "path": "skills/convert-pdf-to-md",
+      "core": true,
+      "requirements": "Python (`markitdown`、`pymupdf`)",
+      "source": {
+        "kind": "bundled-skill",
+        "reference": "convert-pdf-to-md",
+        "last_checked": "2026-12-07",
+        "check_result": "reviewed-adapted"
+      },
+      "adaptations": [
+        "补充提示同包内的 document-processing 技能配合处理 .docx / .xlsx 文件"
+      ],
+      "required_files": [
+        "scripts/convert_pdf_to_md.py",
+        "references/setup.md"
+      ],
+      "license_files": [],
+      "file_count": 4,
+      "sha256": "92ec7be94e6c8694a298eebba4abe5006bc30732d768754c78f23bbdd09aa96b"
+    },
+    {
+      "id": "defuddle",
+      "title": "网页教学资料转 Markdown",
+      "category": "备课与资料整理",
+      "scope": "team",
+      "path": "skills/defuddle",
+      "core": false,
+      "requirements": "Defuddle CLI；需要时再安装，不代表已有登录态",
+      "source": {
+        "kind": "bundled-skill",
+        "reference": "defuddle",
+        "last_checked": "2026-10-28",
+        "repository": "https://github.com/kepano/obsidian-skills",
+        "upstream_revision": "3ccff5338ea700537839b21900aa5358a0402c98",
+        "upstream_path": "skills/defuddle",
+        "check_result": "updated"
+      },
+      "adaptations": [],
+      "file_count": 2,
+      "sha256": "5dceb811a708d55f78083be97c02b27288db7c98bcb8b9fc9c95fa23b60d154a",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "id": "agent-reach",
+      "title": "联网教研检索与平台资料读取",
+      "category": "备课与资料整理",
+      "scope": "team",
+      "path": "skills/agent-reach",
+      "core": false,
+      "requirements": "优先当前可用的连接器；外部CLI与账号按需核验",
+      "source": {
+        "kind": "bundled-skill",
+        "reference": "agent-reach",
+        "last_checked": "2026-10-28",
+        "repository": "https://github.com/Panniantong/Agent-Reach",
+        "upstream_revision": "14c213405669414492bda0f8d52cc6531d062c45",
+        "upstream_path": "agent_reach/skill",
+        "check_result": "updated-selectively",
+        "version": "1.6.0"
+      },
+      "adaptations": [
+        "合入当前统一 CLI 与上游能力边界；保留连接器、ego Lite 优先和只读约束",
+        "专用后端旧参考按需使用，不自动迁移登录或升级软件"
+      ],
+      "file_count": 12,
+      "sha256": "fc652c4d7cca0477d1196e3cb6c63a5703905c8c43b0ef30087b9ffe59449b61",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "id": "obsidian-markdown",
+      "title": "Obsidian笔记格式",
+      "category": "备课与资料整理",
+      "scope": "team",
+      "path": "skills/obsidian-markdown",
+      "core": false,
+      "requirements": "用户指定知识库；无外部账号依赖",
+      "source": {
+        "kind": "bundled-skill",
+        "reference": "obsidian-markdown",
+        "last_checked": "2026-10-28",
+        "repository": "https://github.com/kepano/obsidian-skills",
+        "upstream_revision": "3ccff5338ea700537839b21900aa5358a0402c98",
+        "upstream_path": "skills/obsidian-markdown",
+        "check_result": "updated"
+      },
+      "adaptations": [],
+      "file_count": 5,
+      "sha256": "10cb0e8330cdc4860287760fec3f866e5934773e3a1e62df8cb08ea83efe4b50",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
       "id": "ppt-master",
       "title": "SVG转可编辑PPT",
-      "category": "03 课件与可视化动画",
+      "category": "课件、课堂演示与考核",
       "scope": "team",
       "path": "skills/ppt-master",
       "core": true,
@@ -128,7 +174,7 @@
     {
       "id": "pptx-motion-lite",
       "title": "PPTX 原生点击动画",
-      "category": "03 课件与可视化动画",
+      "category": "课件、课堂演示与考核",
       "scope": "team",
       "path": "skills/pptx-motion-lite",
       "core": false,
@@ -154,7 +200,7 @@
     {
       "id": "teaching-process-animation",
       "title": "教学过程仿真动画",
-      "category": "03 课件与可视化动画",
+      "category": "课件、课堂演示与考核",
       "scope": "team",
       "path": "skills/teaching-process-animation",
       "core": false,
@@ -184,7 +230,7 @@
     {
       "id": "flowchart",
       "title": "教学流程图与原理动态图",
-      "category": "03 课件与可视化动画",
+      "category": "课件、课堂演示与考核",
       "scope": "team",
       "path": "skills/flowchart",
       "core": false,
@@ -206,7 +252,7 @@
     {
       "id": "exam-and-handout",
       "title": "试卷命题排版与双卷分离",
-      "category": "04 考核与学情分析",
+      "category": "课件、课堂演示与考核",
       "scope": "team",
       "path": "skills/exam-and-handout",
       "core": true,
@@ -228,100 +274,9 @@
       "sha256": "641a30f12b14fafa5e87ef6f6279320bcf74b41becf3461633c329accc4a111d"
     },
     {
-      "id": "write",
-      "title": "通知、文案润色与去AI腔",
-      "category": "05 班主任与教研写作",
-      "scope": "team",
-      "path": "skills/write",
-      "core": true,
-      "requirements": "用户原稿或明确的写作事实",
-      "source": {
-        "kind": "bundled-skill",
-        "reference": "write",
-        "last_checked": "2026-10-28",
-        "check_result": "local-source-reviewed-no-new-content"
-      },
-      "adaptations": [
-        "把非标准顶层when_to_use与dispatch_intent保留到metadata，兼容标准技能frontmatter"
-      ],
-      "file_count": 12,
-      "sha256": "f10ae71d942dca9f89bc4760c7153cf225fe1998aef3d9549896725bdc909f9e",
-      "license_files": []
-    },
-    {
-      "id": "anti-defensive-writing",
-      "title": "教研论文与课题申报优化",
-      "category": "05 班主任与教研写作",
-      "scope": "team",
-      "path": "skills/anti-defensive-writing",
-      "core": false,
-      "requirements": "用户真实论文初稿、申报书或教学成果素材",
-      "source": {
-        "kind": "bundled-skill",
-        "reference": "anti-defensive-writing",
-        "last_checked": "2026-12-07",
-        "check_result": "local-source-reviewed-no-new-content"
-      },
-      "adaptations": [],
-      "required_files": [],
-      "license_files": [],
-      "file_count": 1,
-      "sha256": "a005cda5474cacfd20df030cdf4da800367543c33c0ad7004a55506132c47561"
-    },
-    {
-      "id": "convert-pdf-to-md",
-      "title": "教材与资料 PDF 转 Markdown",
-      "category": "06 文档处理与课堂复盘",
-      "scope": "team",
-      "path": "skills/convert-pdf-to-md",
-      "core": true,
-      "requirements": "Python (`markitdown`、`pymupdf`)",
-      "source": {
-        "kind": "bundled-skill",
-        "reference": "convert-pdf-to-md",
-        "last_checked": "2026-12-07",
-        "check_result": "reviewed-adapted"
-      },
-      "adaptations": [
-        "补充提示同包内的 document-processing 技能配合处理 .docx / .xlsx 文件"
-      ],
-      "required_files": [
-        "scripts/convert_pdf_to_md.py",
-        "references/setup.md"
-      ],
-      "license_files": [],
-      "file_count": 4,
-      "sha256": "92ec7be94e6c8694a298eebba4abe5006bc30732d768754c78f23bbdd09aa96b"
-    },
-    {
-      "id": "document-processing",
-      "title": "Word / Excel / PDF 综合处理",
-      "category": "06 文档处理与课堂复盘",
-      "scope": "team",
-      "path": "skills/document-processing",
-      "core": false,
-      "requirements": "Python / Pandoc / OCR 等按需工具（附检测脚本 `doc_tools_check.py`）",
-      "source": {
-        "kind": "bundled-skill",
-        "reference": "document-processing",
-        "last_checked": "2026-12-07",
-        "check_result": "local-source-reviewed-license-preserved"
-      },
-      "adaptations": [],
-      "required_files": [
-        "LICENSE",
-        "scripts/doc_tools_check.py"
-      ],
-      "license_files": [
-        "LICENSE"
-      ],
-      "file_count": 8,
-      "sha256": "87c6e29ae9b63c9f961ffe03e3eefd3fd02e770af49208eae367ba1f40bfc0d9"
-    },
-    {
       "id": "watch",
       "title": "公开课与实训录像复盘",
-      "category": "06 文档处理与课堂复盘",
+      "category": "课件、课堂演示与考核",
       "scope": "team",
       "path": "skills/watch",
       "core": false,
@@ -350,56 +305,101 @@
       ]
     },
     {
-      "id": "defuddle",
-      "title": "网页教学资料转 Markdown",
-      "category": "07 资料检索与报销办公",
+      "id": "write",
+      "title": "通知、文案润色与去AI腔",
+      "category": "写作与日常办公",
       "scope": "team",
-      "path": "skills/defuddle",
-      "core": false,
-      "requirements": "Defuddle CLI；需要时再安装，不代表已有登录态",
+      "path": "skills/write",
+      "core": true,
+      "requirements": "用户原稿或明确的写作事实",
       "source": {
         "kind": "bundled-skill",
-        "reference": "defuddle",
+        "reference": "write",
         "last_checked": "2026-10-28",
-        "repository": "https://github.com/kepano/obsidian-skills",
-        "upstream_revision": "3ccff5338ea700537839b21900aa5358a0402c98",
-        "upstream_path": "skills/defuddle",
-        "check_result": "updated"
-      },
-      "adaptations": [],
-      "file_count": 2,
-      "sha256": "5dceb811a708d55f78083be97c02b27288db7c98bcb8b9fc9c95fa23b60d154a",
-      "license_files": [
-        "LICENSE"
-      ]
-    },
-    {
-      "id": "agent-reach",
-      "title": "联网教研检索与平台资料读取",
-      "category": "07 资料检索与报销办公",
-      "scope": "team",
-      "path": "skills/agent-reach",
-      "core": false,
-      "requirements": "优先当前可用的连接器；外部CLI与账号按需核验",
-      "source": {
-        "kind": "bundled-skill",
-        "reference": "agent-reach",
-        "last_checked": "2026-10-28",
-        "repository": "https://github.com/Panniantong/Agent-Reach",
-        "upstream_revision": "14c213405669414492bda0f8d52cc6531d062c45",
-        "upstream_path": "agent_reach/skill",
-        "check_result": "updated-selectively",
-        "version": "1.6.0"
+        "check_result": "local-source-reviewed-no-new-content"
       },
       "adaptations": [
-        "合入当前统一 CLI 与上游能力边界；保留连接器、ego Lite 优先和只读约束",
-        "专用后端旧参考按需使用，不自动迁移登录或升级软件"
+        "把非标准顶层when_to_use与dispatch_intent保留到metadata，兼容标准技能frontmatter"
       ],
       "file_count": 12,
-      "sha256": "fc652c4d7cca0477d1196e3cb6c63a5703905c8c43b0ef30087b9ffe59449b61",
+      "sha256": "f10ae71d942dca9f89bc4760c7153cf225fe1998aef3d9549896725bdc909f9e",
+      "license_files": []
+    },
+    {
+      "id": "anti-defensive-writing",
+      "title": "教研论文与课题申报优化",
+      "category": "写作与日常办公",
+      "scope": "team",
+      "path": "skills/anti-defensive-writing",
+      "core": false,
+      "requirements": "用户真实论文初稿、申报书或教学成果素材",
+      "source": {
+        "kind": "bundled-skill",
+        "reference": "anti-defensive-writing",
+        "last_checked": "2026-12-07",
+        "check_result": "local-source-reviewed-no-new-content"
+      },
+      "adaptations": [],
+      "required_files": [],
+      "license_files": [],
+      "file_count": 1,
+      "sha256": "a005cda5474cacfd20df030cdf4da800367543c33c0ad7004a55506132c47561"
+    },
+    {
+      "id": "document-processing",
+      "title": "Word / Excel / PDF 综合处理",
+      "category": "写作与日常办公",
+      "scope": "team",
+      "path": "skills/document-processing",
+      "core": false,
+      "requirements": "Python / Pandoc / OCR 等按需工具（附检测脚本 `doc_tools_check.py`）",
+      "source": {
+        "kind": "bundled-skill",
+        "reference": "document-processing",
+        "last_checked": "2026-12-07",
+        "check_result": "local-source-reviewed-license-preserved"
+      },
+      "adaptations": [],
+      "required_files": [
+        "LICENSE",
+        "scripts/doc_tools_check.py"
+      ],
       "license_files": [
         "LICENSE"
-      ]
+      ],
+      "file_count": 8,
+      "sha256": "87c6e29ae9b63c9f961ffe03e3eefd3fd02e770af49208eae367ba1f40bfc0d9"
+    },
+    {
+      "id": "ai-environment-setup",
+      "title": "AI环境配置",
+      "category": "写作与日常办公",
+      "scope": "team",
+      "path": "skills/ai-environment-setup",
+      "core": true,
+      "requirements": "Mac／Windows；安装时实时核验官方版本",
+      "source": {
+        "kind": "bundled-skill",
+        "reference": "ai-environment-setup",
+        "repository": "https://github.com/kenlinjie/ai-environment-setup",
+        "last_checked": "2026-10-28",
+        "upstream_revision": "83a36c6bb9df287664275c348c177af638d521a9",
+        "upstream_path": ".",
+        "check_result": "reviewed-adapted"
+      },
+      "adaptations": [
+        "钉钉能力仅引用国内可访问的CLI官方站，使用官方当前技能，不随附产品技能副本"
+      ],
+      "file_count": 14,
+      "sha256": "9a9acad6b6618d7e21fb10d46bd311c5762a96759e91a8f80822160a81f8ba18",
+      "license_files": [
+        "LICENSE"
+      ],
+      "external_tools": [
+        "dingtalk-cli",
+        "ego-browser"
+      ],
+      "required_files": []
     }
   ],
   "external_tools": [
