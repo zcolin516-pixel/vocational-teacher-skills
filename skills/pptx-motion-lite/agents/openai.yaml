@@ -1,0 +1,7 @@
+interface:
+  display_name: "PPTX Motion Lite"
+  short_description: "Add native motion to PPTX files"
+  default_prompt: "Use $pptx-motion-lite to add native PowerPoint motion to this PPTX."
+
+policy:
+  allow_implicit_invocation: true

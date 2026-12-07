@@ -1,0 +1,6 @@
+interface:
+  display_name: "高职课堂教案"
+  short_description: "按南京高等职业技术学校统一模板编写、排版、校验空格与分页（3页及以上）的课堂教案"
+  default_prompt: "使用 $vocational-lesson-plan 按学校统一模板编写本课教案，校验空格、环节间空行分布与跨页表头，确认3页及以上再交付。"
+policy:
+  allow_implicit_invocation: true

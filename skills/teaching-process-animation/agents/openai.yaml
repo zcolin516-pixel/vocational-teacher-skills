@@ -1,0 +1,4 @@
+interface:
+  display_name: "教学过程仿真动画"
+  short_description: "跨课程制作全屏教学动画，支持设备特写、名称标注、同步音效和视频交付"
+  default_prompt: "使用 $teaching-process-animation，根据教材或工作页制作全屏教学动画，设备动作时弹出特写并显示名称，先给出分镜和短样片。"
