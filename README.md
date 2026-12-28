@@ -7,12 +7,13 @@
 - [Gitee 下载 · 主分支](https://gitee.com/njgzx_colin/vocational-teacher-skills/repository/archive/main.zip)
 - [GitHub 下载 · 核心版（6 个技能）](https://github.com/zcolin516-pixel/vocational-teacher-skills/releases/latest/download/vocational-teacher-skills-core.zip)
 - [GitHub 下载 · 完整版（19 个技能）](https://github.com/zcolin516-pixel/vocational-teacher-skills/releases/latest/download/vocational-teacher-skills-team.zip)
+- [GitHub 下载 · 教案单技能（vocational-lesson-plan.zip）](https://github.com/zcolin516-pixel/vocational-teacher-skills/releases/latest/download/vocational-lesson-plan.zip)
 
 ## 怎么使用
 
 解压后，用 WorkBuddy、Claude Code 或 Codex 打开项目目录。上传教材、课件或知识点清单，再按要做的事选技能。第一次使用请看 [老师上手指南](docs/同事上手.md)。
 
-> 请先读 AGENTS.md。用高职课堂教案技能，把我发的教材做成一份 2 课时 Word 教案，最后用 WPS 核对分页。
+> 请先读 AGENTS.md。用高职课堂教案技能，把我发的教材做成一份 2 课时 Word 教案，生成后校验结构并在打印预览中核对分页。
 
 ## 按教学场景找技能
 

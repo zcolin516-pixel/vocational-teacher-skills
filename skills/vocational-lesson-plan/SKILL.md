@@ -62,9 +62,8 @@ description: 按南京高等职业技术学校统一课堂教学设计 Word 模�
 ## 六、制作与验收步骤
 
 1. 使用 `python-docx` 复制 [assets/lesson-plan-template.docx](assets/lesson-plan-template.docx) 后在合并单元格左上角填入内容，同步对齐表 2 教学安排与表 5 教案纸的环节名称及分钟数。
-2. 运行校验脚本检查结构、课时合计、字号下限、禁用词、正文空格、环节间空行均匀度与分页结果：
-   ```powershell
-   python scripts/check_lesson_plan.py "输出教案.docx" --wps
-   ```
-   - 如本机未装 WPS 但装有 LibreOffice，改用 `--soffice`；若无自动导出工具，先不带 PDF 参数跑通 DOCX 结构与空格校验，再在 Word/WPS 中打开手动确认总页数 `>= 3` 页。
-3. 将导出的临时 PDF 转为图片目视核对：确认第 1 页完整、第 2 页从「教  案  纸」开头、第 3 页及以上重复表头正常、各页底边均衡且无文字裁切错位，再交付成品 `.docx`。
+2. 先把可编辑的 Word 初稿保存到指定目录，然后检查结构。练习材料要求授课教师留空时使用以下命令。
+```powershell
+python scripts/check_lesson_plan.py "01 计算机网络的发展.docx" --allow-blank-meta
+```
+其他课题按实际文件名替换，需填写教师的正式教案省去留空参数。有对应的 PDF 时可追加 `--pdf "打印预览.pdf"`。在打印预览中核对完整首页、第 2 页的教案纸、续页重复表头和至少 3 页的版式。课上保留现有办公窗口，由教师查看分页。环境缺少检查工具时先交付 Word 并注明待核项目。

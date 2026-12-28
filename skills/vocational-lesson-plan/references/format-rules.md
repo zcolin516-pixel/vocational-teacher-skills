@@ -69,10 +69,8 @@
 
 ## 四、检查与导出核对
 
-1. **自动结构/空格/页数校验**：
-   ```powershell
-   # 先在本地运行校验（支持自动调 WPS 导出临时 PDF 核对页数与跨页表头）
-   python scripts/check_lesson_plan.py "输出教案.docx" --wps
-   ```
-   - 如本机使用 LibreOffice，可改传 `--soffice`；如已自行导出 PDF，可传 `--pdf "临时.pdf"`。
-   - 若本机无 WPS/LibreOffice，可先不带 PDF 参数跑一遍结构与空格校验，再在 Word/WPS 中手动打开，确认总页数 **≥ 3 页**、第 2 页起为「教  案  纸」、第 3 页及以上顶部均有表头、版面无裁切。
+先把可编辑的 Word 初稿保存到指定目录，然后检查结构。练习材料要求授课教师留空时使用以下命令。
+```powershell
+python scripts/check_lesson_plan.py "01 计算机网络的发展.docx" --allow-blank-meta
+```
+其他课题按实际文件名替换，需填写教师的正式教案省去留空参数。有对应的 PDF 时可追加 `--pdf "打印预览.pdf"`。在打印预览中核对完整首页、第 2 页的教案纸、续页重复表头和至少 3 页的版式。课上保留现有办公窗口，由教师查看分页。环境缺少检查工具时先交付 Word 并注明待核项目。

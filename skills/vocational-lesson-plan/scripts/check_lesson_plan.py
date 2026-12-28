@@ -2,6 +2,8 @@
 # -*- coding: utf-8 -*-
 """南京高等职业技术学校《课堂教学设计》格式、空格、空行与分页校验器。"""
 
+from __future__ import annotations
+
 import argparse
 import os
 import re
@@ -159,39 +161,30 @@ def export_pdf_via_wps(docx_path: Path, pdf_path: Path) -> tuple[bool, str]:
     """在 Windows 下调用本机 WPS COM 接口导出 PDF。"""
     if sys.platform != "win32":
         return False, "当前非 Windows 系统，无法调用 WPS COM 接口"
-    ps_script = f"""
+    # 仅在手动指定 --wps 时打开独立的临时副本；只关闭该副本。
+    ps_script = """
 $ErrorActionPreference = "Stop"
 $app = New-Object -ComObject kwps.Application
-$app.Visible = $false
-try {{
-    $doc = $app.Documents.Open("{str(docx_path.resolve())}", $false, $true)
-    $doc.ExportAsFixedFormat("{str(pdf_path.resolve())}", 17)
-    $doc.Close($false)
-}} finally {{
-    $app.Quit()
-}}
+$doc = $null
+try {
+    $doc = $app.Documents.Open($env:LESSON_PREVIEW_DOC, $false, $true)
+    $doc.ExportAsFixedFormat($env:LESSON_PREVIEW_PDF, 17)
+} finally {
+    if ($null -ne $doc) { $doc.Close($false) }
+}
 """
-    with tempfile.NamedTemporaryFile("w", suffix=".ps1", delete=False, encoding="utf-8-sig") as tf:
-        tf.write(ps_script)
-        ps_file = tf.name
     try:
-        res = subprocess.run(
-            ["powershell", "-ExecutionPolicy", "Bypass", "-File", ps_file],
-            capture_output=True,
-            text=True,
-            timeout=90,
-        )
-        if res.returncode != 0 or not pdf_path.is_file():
-            err = (res.stderr or res.stdout or "").strip()
-            return False, f"WPS 导出失败: {err}"
-        return True, ""
+        with tempfile.TemporaryDirectory(prefix="lesson_copy_") as td:
+            cloned = Path(td) / "preview.docx"
+            shutil.copyfile(docx_path, cloned)
+            env = dict(os.environ, LESSON_PREVIEW_DOC=str(cloned), LESSON_PREVIEW_PDF=str(pdf_path.resolve()))
+            res = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps_script],
+                                 env=env, capture_output=True, text=True, errors="replace", timeout=90)
+            if res.returncode or not pdf_path.is_file():
+                return False, "WPS 未完成导出，请在打印预览中核对分页。"
+            return True, ""
     except Exception as exc:
-        return False, f"调用 WPS 异常: {exc}"
-    finally:
-        try:
-            os.remove(ps_file)
-        except OSError:
-            pass
+        return False, f"WPS 导出未完成，{exc}"
 
 
 def export_pdf_via_soffice(docx_path: Path, out_dir: Path) -> tuple[bool, Path | None, str]:
@@ -277,7 +270,7 @@ def check_pdf_layout(
         issues.append("[分页] 第 2 页开头不是“教  案  纸”，请检查首页是否把多余内容挤入第 2 页顶部。")
 
     # 第3页及后续每一页续页表头检查
-    footer_brand = f"{re.sub(r'\\s+', '', school_name)}教学科研部编印" if school_name else ""
+    footer_brand = "".join(school_name.split()) + "教学科研部编印" if school_name else ""
     for idx in range(2, total):
         pn = norm_pages[idx]
         has_header = "教学内容教师活动学生活动" in pn
