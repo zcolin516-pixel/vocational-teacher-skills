@@ -1,6 +1,6 @@
 {
   "name": "职业教育教师技能包",
-  "version": "2026.12.28",
+  "version": "2026.12.29",
   "python_minimum": "3.9",
   "skills": [
     {
@@ -10,28 +10,30 @@
       "scope": "team",
       "path": "skills/vocational-lesson-plan",
       "core": true,
-      "requirements": "Python (`python-docx`)；分页核验可选 WPS Office 或 LibreOffice + pypdf/PyMuPDF",
+      "requirements": "Python 3.10+ (python-docx, python-pptx)。读取旧 DOC 可用 olefile 或 Windows pywin32。原生分页可用 Windows pywin32 和 WPS 文字或 Word。",
       "source": {
         "kind": "created-in-project",
         "reference": "高职教案制作与校验技能通用版",
-        "last_checked": "2026-12-28",
+        "last_checked": "2026-12-29",
         "check_result": "maintained-in-project"
       },
       "adaptations": [
-        "移除个人教师姓名与特定课程硬编码；支持 1-4 课时及自定义分钟数",
-        "清理空白 Word 模板核心属性元数据；新增 --school 可选参数以支持外校替换模板",
-        "强制校验 3 页及以上、跨页重复表头、>=10pt 字号下限、正文空格与环节间空行均匀度",
-        "校验默认不自动调用 WPS 导出 PDF，避免弹出或误关现有 WPS 窗口；支持 --allow-blank-meta 留空教师信息"
+        "保留学校空白模板，未指定的教师和班级等信息留空，支持自定义课时与分钟数",
+        "批量读取课件、备注和简案，固定程序一次写入五张表并校验课时、字号和表头",
+        "默认快速制作 Word，精修可沿用原稿另存并核对原生分页，两种模式均只生成 Word"
       ],
       "required_files": [
         "assets/lesson-plan-template.docx",
         "references/format-rules.md",
         "scripts/check_lesson_plan.py",
-        "agents/openai.yaml"
+        "agents/openai.yaml",
+        "scripts/lesson.py",
+        "scripts/read_sources.py",
+        "scripts/word_pages.py"
       ],
       "license_files": [],
-      "file_count": 5,
-      "sha256": "b1140804414133b9fc98ed73a7f63e972cfa0932c4b41cea1f2a7ec0698daff9"
+      "file_count": 8,
+      "sha256": "4d3ce72f4e96885432348685c699de607d010e28e7ba2c7892666ee06372eb80"
     },
     {
       "id": "glmocr",

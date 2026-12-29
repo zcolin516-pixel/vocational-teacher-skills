@@ -5,12 +5,8 @@
 from __future__ import annotations
 
 import argparse
-import os
 import re
-import shutil
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 try:
@@ -157,169 +153,16 @@ def analyze_cell_empty_lines(cell):
     }
 
 
-def export_pdf_via_wps(docx_path: Path, pdf_path: Path) -> tuple[bool, str]:
-    """在 Windows 下调用本机 WPS COM 接口导出 PDF。"""
-    if sys.platform != "win32":
-        return False, "当前非 Windows 系统，无法调用 WPS COM 接口"
-    # 仅在手动指定 --wps 时打开独立的临时副本；只关闭该副本。
-    ps_script = """
-$ErrorActionPreference = "Stop"
-$app = New-Object -ComObject kwps.Application
-$doc = $null
-try {
-    $doc = $app.Documents.Open($env:LESSON_PREVIEW_DOC, $false, $true)
-    $doc.ExportAsFixedFormat($env:LESSON_PREVIEW_PDF, 17)
-} finally {
-    if ($null -ne $doc) { $doc.Close($false) }
-}
-"""
-    try:
-        with tempfile.TemporaryDirectory(prefix="lesson_copy_") as td:
-            cloned = Path(td) / "preview.docx"
-            shutil.copyfile(docx_path, cloned)
-            env = dict(os.environ, LESSON_PREVIEW_DOC=str(cloned), LESSON_PREVIEW_PDF=str(pdf_path.resolve()))
-            res = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps_script],
-                                 env=env, capture_output=True, text=True, errors="replace", timeout=90)
-            if res.returncode or not pdf_path.is_file():
-                return False, "WPS 未完成导出，请在打印预览中核对分页。"
-            return True, ""
-    except Exception as exc:
-        return False, f"WPS 导出未完成，{exc}"
-
-
-def export_pdf_via_soffice(docx_path: Path, out_dir: Path) -> tuple[bool, Path | None, str]:
-    """尝试使用 LibreOffice 导出 PDF。"""
-    soffice = shutil.which("soffice") or shutil.which("libreoffice")
-    if not soffice:
-        return False, None, "未找到 LibreOffice (soffice)"
-    res = subprocess.run(
-        [soffice, "--headless", "--convert-to", "pdf", "--outdir", str(out_dir), str(docx_path)],
-        capture_output=True,
-        text=True,
-        timeout=90,
-    )
-    pdf_path = out_dir / f"{docx_path.stem}.pdf"
-    if res.returncode != 0 or not pdf_path.is_file():
-        return False, None, f"LibreOffice 导出失败: {res.stderr or res.stdout}"
-    return True, pdf_path, ""
-
-
-def extract_pdf_pages(pdf_path: Path) -> tuple[list[str], list[float | None]]:
-    """提取 PDF 每页文本及正文最底端百分比位置（如有 fitz）。"""
-    try:
-        import fitz
-
-        doc = fitz.open(str(pdf_path))
-        texts = []
-        bottom_ratios = []
-        for page in doc:
-            texts.append(page.get_text("text") or "")
-            h = page.rect.height or 1.0
-            blocks = page.get_text("blocks") or []
-            max_y1 = max((b[3] for b in blocks if len(b) >= 5 and str(b[4]).strip()), default=0.0)
-            bottom_ratios.append(max_y1 / h)
-        return texts, bottom_ratios
-    except ImportError:
-        from pypdf import PdfReader
-
-        reader = PdfReader(str(pdf_path))
-        texts = [(p.extract_text() or "") for p in reader.pages]
-        return texts, [None] * len(texts)
-
-
-def check_pdf_layout(
-    pdf_path: Path,
-    issues: list[str],
-    warnings: list[str],
-    school_name: str = "南京高等职业技术学校",
-) -> int:
-    """校验导出 PDF 的页数（>=3）、首页完整性、第2页起点与续页重复表头。"""
-    try:
-        pages, ratios = extract_pdf_pages(pdf_path)
-    except ImportError:
-        issues.append("缺少 pypdf 或 PyMuPDF(fitz)，无法读取 PDF 页数，请执行: pip install pypdf")
-        return 0
-    except Exception as exc:
-        issues.append(f"读取 PDF 失败: {exc}")
-        return 0
-
-    total = len(pages)
-    if total < 3:
-        issues.append(
-            f"[页数] 当前成品仅 {total} 页，不符合至少 3 页要求（固定为首页信息表 1 页 + 教案纸至少 2 页）。"
-            "请在各教学环节之间均匀增加空行或段距撑至 3 页及以上，勿压缩字号或注水。"
-        )
-        return total
-
-    norm_pages = [re.sub(r"\s+", "", txt) for txt in pages]
-
-    # 第1页检查
-    p1 = norm_pages[0]
-    p1_must = ["课堂教学设计", "课后反思"]
-    if school_name:
-        p1_must.insert(0, re.sub(r"\s+", "", school_name))
-    for must in p1_must:
-        if must not in p1:
-            issues.append(f"[分页] 第 1 页缺少“{must}”，首页信息表可能已跨页溢出。")
-    if "教案纸" in p1:
-        issues.append("[分页] “教  案  纸”出现在第 1 页，必须从第 2 页页首开始。")
-
-    # 第2页检查
-    p2 = norm_pages[1]
-    if not p2.startswith("教案纸"):
-        issues.append("[分页] 第 2 页开头不是“教  案  纸”，请检查首页是否把多余内容挤入第 2 页顶部。")
-
-    # 第3页及后续每一页续页表头检查
-    footer_brand = "".join(school_name.split()) + "教学科研部编印" if school_name else ""
-    for idx in range(2, total):
-        pn = norm_pages[idx]
-        has_header = "教学内容教师活动学生活动" in pn
-        is_last = idx == total - 1
-        if not has_header:
-            # 最后一页如果完全没有表格行（纯落款孤立），肯定也不合规
-            issues.append(f"[表头] 第 {idx + 1} 页顶部缺少重复表头“教学内容 教师活动 学生活动”，请确保表 5 第 1 行开启 tblHeader 且未出现孤立落款页。")
-        if is_last:
-            if footer_brand and footer_brand not in pn:
-                issues.append(f"[页脚] 最后一页缺少“{footer_brand}”。")
-            # 检查是否只有落款注释没有正文内容
-            cleaned = pn
-            for s in filter(None, ("教学内容教师活动学生活动", footer_brand)):
-                cleaned = cleaned.replace(s, "")
-            cleaned = re.sub(r"1、“时间分配”.*?微调。", "", cleaned)
-            cleaned = re.sub(r"2、教学重点和难点.*?注明。", "", cleaned)
-            if len(cleaned.strip()) < 20:
-                issues.append("[分页] 最后一页几乎没有教学正文、仅剩落款与说明，请调整前页环节间距让最后一页承接足够正文。")
-
-    # 均衡度提示（若有高度比例信息）
-    for idx in range(1, total):
-        r = ratios[idx]
-        if r is not None:
-            if idx < total - 1 and r < 0.62:
-                warnings.append(
-                    f"[版面提醒] 第 {idx + 1} 页正文底边仅到页面约 {r * 100:.0f}% 处，可能因下个环节开启防拆分(cantSplit)整块滑向下一页，"
-                    "建议拆分过长环节或微调环节间空行与段距使各页更饱满均衡。"
-                )
-            elif idx == total - 1 and r < 0.35:
-                warnings.append(
-                    f"[版面提醒] 最后一页（第 {total} 页）底边仅到页面约 {r * 100:.0f}% 处，内容略单薄，"
-                    "可在前面各教学环节之间均匀增加少量空行/行距使末页充实。"
-                )
-
-    return total
-
-
-def main() -> int:
+def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
-        description="校验高职教案 DOCX 的模板结构、课时时间、正文空格、环节空行分布与分页（3页及以上）。"
+        description="校验高职教案 DOCX 的模板结构、课时时间、正文空格、环节空行分布与分页标记。"
     )
     parser.add_argument("docx", help="待校验的教案 .docx 路径")
-    parser.add_argument("--pdf", help="已导出的对应 PDF 路径，用于核对页数与跨页布局")
-    parser.add_argument("--wps", action="store_true", help="自动调用本机 WPS 导出临时 PDF 后检查页数")
-    parser.add_argument("--soffice", action="store_true", help="自动调用 LibreOffice 导出临时 PDF 后检查页数")
+    parser.add_argument("--strict-plan", action="store_true", help="要求完整、逐行对应的教学安排与教案纸")
     parser.add_argument("--minutes", type=int, help="预期总分钟数（默认按表1课时×45计算）")
     parser.add_argument("--allow-blank-meta", action="store_true", help="允许表1中教师/课程/课题留空（检查空白模板时使用）")
     parser.add_argument("--school", default="南京高等职业技术学校", help="学校抬头关键词，传空串 '' 可跳过学校名称检查")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     path = Path(args.docx)
     if not path.is_file():
@@ -347,10 +190,36 @@ def main() -> int:
             issues.append(f"[结构] 表 5（教案纸）列数应为 3 且至少 2 行，实际为 {len(t5.rows)}×{len(t5.columns)}。")
 
         # 表2与表5环节行数一致性
+        if issues:
+            print("FAIL: " + "；".join(issues))
+            return 1
         t2_active = sum(1 for r in range(1, len(t2.rows)) if any(t2.cell(r, c).text.strip() for c in range(6)))
         t5_active = sum(1 for r in range(1, len(t5.rows)) if any(t5.cell(r, c).text.strip() for c in range(3)))
         if t2_active != t5_active:
             issues.append(f"[结构] 表 2 有效教学环节数（{t2_active}）与表 5 教案纸有效环节数（{t5_active}）不一致。")
+
+
+    if issues:
+        print("FAIL")
+        for issue in issues:
+            print("- " + issue)
+        return 1
+
+    if args.strict_plan:
+        if not t1.cell(2, 2).text.strip() or not t1.cell(4, 2).text.strip():
+            issues.append("课程和课题均须明确")
+        if not re.search(r"[1-9]", t1.cell(2, 1).text):
+            issues.append("请明确课时")
+        if len(t2.rows) != len(t5.rows):
+            issues.append("两表行数不同")
+        for n, (br, er) in enumerate(zip(list(t2.rows)[1:],list(t5.rows)[1:]),1):
+            short, detail = br.cells, er.cells
+            if not all(c.text.strip() for c in list(short)+list(detail)):
+                issues.append(f"第{n}个教学环节缺少栏目内容")
+            if not re.search(r"[1-9]",short[1].text):
+                issues.append(f"第{n}个环节缺少有效分钟数")
+            if not er._tr.xpath("./w:trPr/w:cantSplit"):
+                issues.append(f"第{n}个环节未启用行内防拆分")
 
     # 2. 正文标题、分页标记与表头重复属性
     body_paras = [p.text for p in doc.paragraphs]
@@ -529,36 +398,6 @@ def main() -> int:
     if re.search(r"(PPT|课件)\s*第?\s*\d+\s*页|见\s*(PPT|课件)", all_str, re.I):
         issues.append("[表述] 教案中不得标注“PPT第×页”“见课件”等页码对照。")
 
-    # 10. 页数与分页检查（--pdf / --wps / --soffice）
-    pdf_pages_checked = 0
-    tmp_dir_obj = None
-    try:
-        target_pdf = Path(args.pdf) if args.pdf else None
-        if target_pdf is not None and not target_pdf.is_file():
-            issues.append(f"[PDF] 指定的 PDF 不存在: {target_pdf}")
-            target_pdf = None
-        elif args.wps:
-            tmp_dir_obj = tempfile.TemporaryDirectory(prefix="lp_wps_")
-            tmp_pdf = Path(tmp_dir_obj.name) / f"{path.stem}.pdf"
-            ok, err = export_pdf_via_wps(path, tmp_pdf)
-            if ok:
-                target_pdf = tmp_pdf
-            else:
-                warnings.append(f"[PDF跳过] {err}，本次仅完成 DOCX 结构与空格检查，请人工在 Word/WPS 中打开确认 >= 3 页。")
-        elif args.soffice:
-            tmp_dir_obj = tempfile.TemporaryDirectory(prefix="lp_lo_")
-            ok, tmp_pdf, err = export_pdf_via_soffice(path, Path(tmp_dir_obj.name))
-            if ok and tmp_pdf is not None:
-                target_pdf = tmp_pdf
-            else:
-                warnings.append(f"[PDF跳过] {err}，本次仅完成 DOCX 结构与空格检查，请人工打开确认 >= 3 页。")
-
-        if target_pdf is not None:
-            pdf_pages_checked = check_pdf_layout(target_pdf, issues, warnings, args.school)
-    finally:
-        if tmp_dir_obj is not None:
-            tmp_dir_obj.cleanup()
-
     if issues:
         print("FAIL")
         for it in issues:
@@ -568,10 +407,6 @@ def main() -> int:
         return 1
 
     print("PASS: 模板结构、表头重复、字号下限、课时分配、正文空格与环节空行分布校验通过。")
-    if pdf_pages_checked:
-        print(f"PASS(PDF): 共 {pdf_pages_checked} 页（满足 3 页及以上要求，首页完整且第 2 页从“教  案  纸”起）。")
-    else:
-        print("NOTE: 本次未传入 PDF（可用 --wps / --soffice / --pdf），请打开 Word/WPS 确认实际总页数 >= 3 页且分页无误。")
     for w in warnings:
         print(f"! {w}")
     return 0
